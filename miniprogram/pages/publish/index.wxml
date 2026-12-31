@@ -1,0 +1,71 @@
+<import src="../../templates/lot-card.wxml"/>
+<view class="skin {{theme}}">
+<view class="page-pad has-dock publish">
+  <image wx:if="{{theme === 'sky'}}" class="sky-back" src="/assets/cosmos.jpg" mode="scaleToFill"/>
+  <view class="segments">
+    <button class="{{!draft.fixed ? 'chosen' : ''}}" bindtap="chooseMode" data-mode="auction">限时竞拍</button>
+    <button class="{{draft.fixed ? 'chosen' : ''}}" bindtap="chooseMode" data-mode="fixed">一口价</button>
+  </view>
+  <view class="publish-heading between">
+    <view>
+      <text class="section-title">拍品资料</text>
+      <view class="label">发布者 · {{seller}}</view>
+    </view>
+    <button class="small-action" bindtap="useSample" disabled="{{busy}}">填入示例</button>
+  </view>
+
+  <view class="paper form-block">
+    <view class="between block-heading"><text class="heavy">拍品照片</text><text class="label">{{draft.images.length}} / 6</text></view>
+    <view class="photos"><image wx:if="{{theme === 'folio' && !draft.images.length}}" class="artwork" mode="aspectFill" src="/assets/edition/studio.jpg"/>
+      <view class="photo-tile" wx:for="{{draft.images}}" wx:key="*this">
+        <image src="{{item}}" mode="aspectFill" bindtap="previewPhoto" data-path="{{item}}" />
+        <text wx:if="{{index === 0}}" class="cover-label">封面</text>
+        <button class="delete-photo" catchtap="removePhoto" data-index="{{index}}" aria-label="移除照片">×</button>
+      </view>
+      <button wx:if="{{draft.images.length < 6}}" class="photo-add" bindtap="addPhotos" disabled="{{busy}}">
+        <image class="icon" src="/assets/icons/add-active.png" />
+        <text>添加照片</text>
+      </button>
+    </view>
+    <text class="label photo-help">第一张为封面，请展示拍品全貌和使用痕迹。</text>
+    <view class="edit-field">
+      <text class="heavy">标题</text>
+      <input placeholder="{{theme === 'folio' ? '例如 青白玉平安扣' : '例如 栗色植鞣皮单肩包'}}" value="{{draft.title}}" bindinput="inputField" data-key="title" maxlength="36" />
+    </view>
+    <view class="edit-field">
+      <text class="heavy">描述</text>
+      <textarea placeholder="说明来源、尺寸、成色及瑕疵" value="{{draft.description}}" bindinput="inputField" data-key="description" maxlength="600" />
+    </view>
+    <picker mode="selector" range="{{categories}}" bindchange="chooseCategory">
+      <view class="pick-row between"><text class="heavy">分类</text><view class="row">{{draft.category || '请选择'}} <image class="icon small-icon" src="/assets/icons/arrow.png" /></view></view>
+    </picker>
+    <picker mode="selector" range="{{conditions}}" bindchange="chooseCondition">
+      <view class="pick-row between"><text class="heavy">成色</text><view class="row">{{draft.condition || '请选择'}} <image class="icon small-icon" src="/assets/icons/arrow.png" /></view></view>
+    </picker>
+  </view>
+
+  <view class="paper form-block">
+    <view class="block-heading heavy">{{draft.fixed ? '销售设置' : '竞拍设置'}}</view>
+    <view class="pick-row between">
+      <text>{{draft.fixed ? '售价' : '起拍价'}}</text><view class="row money-field"><input type="digit" placeholder="0.00" value="{{draft.startPrice}}" bindinput="inputField" data-key="startPrice" maxlength="10" /><text>元</text></view>
+    </view>
+    <view wx:if="{{!draft.fixed}}" class="pick-row between">
+      <text>加价幅度</text><view class="row money-field"><input type="digit" placeholder="每次最低加价" value="{{draft.increment}}" bindinput="inputField" data-key="increment" maxlength="10" /><text>元</text></view>
+    </view>
+    <view class="pick-row between">
+      <text>运费</text><view class="row money-field"><input type="digit" placeholder="留空为包邮" value="{{draft.shipping}}" bindinput="inputField" data-key="shipping" maxlength="10" /><text>元</text></view>
+    </view>
+    <picker mode="selector" range="{{startOptions}}" range-key="label" value="{{startIndex}}" bindchange="chooseStart">
+      <view class="pick-row between"><text>开拍时间</text><view class="row">{{startOptions[startIndex].label}} <image class="icon small-icon" src="/assets/icons/arrow.png" /></view></view>
+    </picker>
+    <picker mode="selector" range="{{durations}}" range-key="label" value="{{durationIndex}}" bindchange="chooseDuration">
+      <view class="pick-row between"><text>{{draft.fixed ? '在售时长' : '竞拍时长'}}</text><view class="row">{{durations[durationIndex].label}} <image class="icon small-icon" src="/assets/icons/arrow.png" /></view></view>
+    </picker>
+  </view>
+  <view class="tab-footer">
+    <button class="primary full" bindtap="publishLot" disabled="{{busy}}" loading="{{busy}}">{{draft.fixed ? '发布一口价商品' : '发布拍品'}}</button>
+  </view>
+</view>
+
+<template is="skyDock" data="{{theme: theme, tabs: dockTabs, selected: 2}}"/>
+</view>

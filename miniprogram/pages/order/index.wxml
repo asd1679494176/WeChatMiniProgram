@@ -1,0 +1,89 @@
+<view class="skin {{theme}}">
+<view wx:if="{{order}}" class="page-pad order">
+  <image wx:if="{{theme === 'sky'}}" class="sky-back" src="/assets/cosmos.jpg" mode="scaleToFill"/>
+  <view class="order-state">
+    <view class="between">
+      <text class="state-title">{{order.statusLabel}}</text>
+      <text class="simulation">演示订单</text>
+    </view>
+    <view class="hint">{{hint}}</view>
+  </view>
+
+  <view class="paper order-lot row" bindtap="openLot" hover-class="press">
+    <image src="{{order.image}}" mode="aspectFill" />
+    <view class="grow">
+      <view class="heavy ellipsis">{{order.title}}</view>
+      <view class="label date-label">{{order.dateLabel}} 成交</view>
+    </view>
+    <image class="icon small-icon" src="/assets/icons/arrow.png" />
+  </view>
+
+  <view class="paper order-summary">
+    <view class="between"><text class="label">成交价</text><text class="num">¥{{order.amountLabel}}</text></view>
+    <view class="between"><text class="label">运费</text><text class="num">¥{{order.shippingLabel}}</text></view>
+    <view class="order-total between"><text class="heavy">合计</text><text class="num">¥{{order.totalLabel}}</text></view>
+  </view>
+
+  <view wx:if="{{order.role === 'buyer' && order.status === 'unpaid'}}" class="paper order-form">
+    <view class="between"><text class="section-title">演示收货地址</text><button class="fill-sample" bindtap="fillSample">填入示例</button></view>
+    <input placeholder="收件人" maxlength="20" value="{{form.recipient}}" data-field="recipient" bindinput="inputField" />
+    <input placeholder="演示手机号" maxlength="11" type="number" value="{{form.phone}}" data-field="phone" bindinput="inputField" />
+    <input placeholder="演示地址" maxlength="100" value="{{form.address}}" data-field="address" bindinput="inputField" />
+    <text class="label">请使用示例信息。</text>
+  </view>
+
+  <view wx:if="{{order.address}}" class="paper order-summary">
+    <text class="heavy">收件信息</text>
+    <view class="label address-info">{{order.address.recipient}} · {{order.address.phone}}</view>
+    <view class="label">{{order.address.address}}</view>
+  </view>
+
+  <view wx:if="{{order.role === 'seller' && order.status === 'toShip'}}" class="paper order-form">
+    <view class="between"><text class="section-title">演示物流</text><button class="fill-sample" bindtap="fillSample">填入示例</button></view>
+    <input placeholder="快递公司" maxlength="20" value="{{form.carrier}}" data-field="carrier" bindinput="inputField" />
+    <input placeholder="运单号" maxlength="30" value="{{form.tracking}}" data-field="tracking" bindinput="inputField" />
+  </view>
+
+  <view wx:if="{{order.logistics}}" class="paper order-summary">
+    <text class="heavy">物流信息</text>
+    <view class="label address-info">{{order.logistics.carrier}} · {{order.logistics.tracking}}</view>
+  </view>
+
+  <view class="panel paper" wx:if="{{order.reason}}">
+    <text class="heavy">退款申请 · {{order.decision || '处理中'}}</text>
+    <view>{{order.reason}}</view>
+    <block wx:if="{{order.status === 'refund'}}">
+      <button wx:if="{{order.role === 'buyer'}}" class="secondary" bindtap="perform" data-action="withdraw">撤销申请</button>
+      <block wx:else>
+        <button class="primary" bindtap="perform" data-action="approve">同意退款</button>
+        <button class="secondary" bindtap="perform" data-action="reject">拒绝申请</button>
+      </block>
+    </block>
+  </view>
+  <view class="panel paper" wx:if="{{order.role === 'buyer' && (order.status === 'toShip' || order.status === 'shipped')}}">
+    <text class="heavy">售后服务</text>
+    <input placeholder="填写退款原因" value="{{form.reason}}" bindinput="inputField" data-field="reason" maxlength="150"/>
+    <button class="secondary" data-action="refund" bindtap="perform">申请全额退款</button>
+  </view>
+  <view wx:if="{{order.review}}" class="panel paper">
+    <text class="heavy">买家评价 · {{order.review.stars}} 星</text><view>{{order.review.comment}}</view>
+  </view>
+  <view class="panel paper" wx:elif="{{order.status === 'complete' && order.role === 'buyer'}}">
+    <text class="heavy">评价店铺 · {{form.stars}} 星</text>
+    <slider min="1" max="5" step="1" value="{{form.stars}}" bindchange="stars" activeColor="{{theme === 'sky' ? '#94e8ff' : theme === 'folio' ? '#a22a1c' : '#dbb480'}}"/>
+    <textarea placeholder="分享本次购买体验" value="{{form.comment}}" bindinput="inputField" data-field="comment" maxlength="150"/>
+    <button class="primary" bindtap="perform" data-action="review">发表评价</button>
+  </view>
+  <button wx:if="{{demoShop && (order.status === 'toShip' || order.status === 'refund')}}" class="secondary full" bindtap="simulateMerchant">{{order.status === 'refund' ? '模拟商家同意退款' : '模拟商家发货'}}</button>
+  <view class="order-action">
+    <button wx:if="{{order.role === 'buyer' && order.status === 'unpaid'}}" class="primary full" bindtap="perform" data-action="pay" disabled="{{busy}}">模拟付款 ¥{{order.totalLabel}}</button>
+    <button wx:elif="{{order.role === 'seller' && order.status === 'toShip'}}" class="primary full" bindtap="perform" data-action="ship" disabled="{{busy}}">确认模拟发货</button>
+    <button wx:elif="{{order.role === 'buyer' && order.status === 'shipped'}}" class="primary full" bindtap="perform" data-action="receive" disabled="{{busy}}">确认收货</button>
+    <button wx:else class="secondary full" bindtap="openAccount">返回我的订单</button>
+  </view>
+</view>
+<view wx:elif="{{ready}}" class="empty">
+  <text class="empty-title">没有找到这笔订单</text>
+  <button class="secondary" bindtap="openAccount">返回我的订单</button>
+</view>
+</view>

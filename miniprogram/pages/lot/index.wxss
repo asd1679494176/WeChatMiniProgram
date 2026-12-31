@@ -1,0 +1,52 @@
+.gallery { position: relative; background: #111731; }
+.lot-gallery { height: 670rpx; }
+.detail-photo { width: 100%; height: 100%; }
+.gallery-position { position: absolute; right: 26rpx; bottom: 24rpx; padding: 7rpx 15rpx; background: rgba(30,39,33,.76); color: white; border-radius: 9rpx; font-size: 22rpx; pointer-events: none; }
+.lot-main { position: relative; padding: 0 28rpx calc(134rpx + env(safe-area-inset-bottom)); margin-top: 0; }
+.time-panel, .closed-panel { gap: 16rpx; background: var(--accent-deep); color: #f8f4e9; min-height: 79rpx; padding: 0 24rpx; margin: 0 -28rpx 0; }
+.closed-panel { background: #1b2243; color: #bcc7e6; }
+.timer-label { gap: 12rpx; }
+.time-dot { width: 11rpx; height: 11rpx; border-radius: 50%; background: #83f4fd; }
+.timer-value { font-size: 33rpx; letter-spacing: 2rpx; font-weight: 650; }
+.lot-intro, .lot-section { padding: 30rpx 0; margin:0; background:transparent; border:0; border-bottom:1rpx solid var(--line); border-radius:0; }
+.detail-title { display: block; font-family:var(--display); font-size: 43rpx; font-weight: 700; line-height: 1.22; margin-top: 12rpx; word-break: break-all; }
+.detail-price { gap: 14rpx; margin: 16rpx 0 22rpx; }
+.price-value { color: var(--gold); font-size: 52rpx; font-weight: 700; }
+.money-sign { font-size: 32rpx; margin-right: 3rpx; }
+.detail-values { display: flex; border-top: 1rpx solid var(--line); padding-top: 18rpx; }
+.detail-values view { flex: 1; }
+.detail-values view + view { border-left: 1rpx solid var(--line); padding-left: 20rpx; }
+.detail-values text { display: block; }
+.detail-values .heavy { margin-top: 5rpx; }
+.seller-row { border-bottom: 1rpx solid var(--line); padding-bottom: 18rpx; gap: 12rpx; }
+.seller-info { gap: 12rpx; min-width: 0; }
+.seller-icon { width: 58rpx; height: 58rpx; padding: 12rpx; background: var(--accent-wash); border-radius: 18rpx; flex: none; }
+.detail-section-title { margin: 20rpx 0 10rpx; }
+.lot-copy, .rule-copy { color: #c9d2ec; line-height: 1.65; white-space: pre-wrap; word-break: break-all; }
+.text-action { color: var(--accent); font-size: 24rpx; padding: 10rpx 0 10rpx 14rpx; min-height: 44rpx; }
+.bid-row { margin-top: 14rpx; border-top: 1rpx solid var(--line); padding-top: 14rpx; }
+.bid-name { gap: 10rpx; margin-bottom: 3rpx; }
+.bid-empty { margin-top: 15rpx; }
+.rule-copy { padding-top: 11rpx; }
+.rule-copy view + view { margin-top: 7rpx; }
+.detail-bar { gap: 18rpx; }
+.watch-action { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 84rpx; min-height: 76rpx; gap: 5rpx; font-size: 21rpx; color: var(--accent); }
+.shade { position: fixed; inset: 0; z-index: 10; background: rgba(22,29,24,.52); display: flex; align-items: flex-end; }
+.bid-sheet { width: 100%; background: var(--paper); border-radius: 26rpx 26rpx 0 0; padding: 24rpx 32rpx calc(24rpx + env(safe-area-inset-bottom)); }
+.close-sheet { width: 56rpx; height: 56rpx; font-size: 36rpx; color: var(--muted); }
+.sheet-min { margin: 5rpx 0 20rpx; }
+.amount-control { min-height: 88rpx; gap: 12rpx; margin: 0 0 22rpx; padding: 8rpx; background: #0c1028; border-radius: 16rpx; }
+.amount-control button { width: 72rpx; height: 70rpx; border-radius: 12rpx; background: var(--paper); color: var(--accent); font-size: 32rpx; }
+.amount-control .row { padding: 0 12rpx; gap: 9rpx; }
+.amount-control input { font-size: 36rpx; min-height: 68rpx; }
+.sheet-note { display: block; text-align: center; margin-top: 13rpx; }
+
+.time-panel {background:linear-gradient(115deg,#3a3482,#203a6e);}
+.time-dot {box-shadow:0 0 12rpx #83f4fd;}
+
+.folio .lot-intro,.folio .lot-section {background:transparent;padding:32rpx 0;border-radius:0;}
+.folio .seller-icon {filter:none;background:none;padding:0;}
+.folio .price-value {font:600 50rpx var(--display);}
+.folio .time-panel {background:#122b31;}
+.folio .sticky .primary {background:var(--accent);}
+

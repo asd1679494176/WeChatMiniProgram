@@ -1,0 +1,13 @@
+{
+  "description": "拾物拍场 · 物品拍卖小程序",
+  "projectname": "拾物拍场",
+  "appid": "touristappid",
+  "compileType": "miniprogram",
+  "miniprogramRoot": "miniprogram/",
+  "setting": {
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true
+  }
+}

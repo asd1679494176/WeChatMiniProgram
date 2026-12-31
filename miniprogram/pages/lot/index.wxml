@@ -1,0 +1,114 @@
+<view class="skin {{theme}}">
+<view wx:if="{{lot}}" class="lot-page">
+  <view class="gallery">
+    <swiper class="lot-gallery" current="{{imageIndex}}" bindchange="swipeImage" circular="{{lot.images.length > 1}}">
+      <swiper-item wx:for="{{lot.images}}" wx:key="*this">
+        <image class="detail-photo" src="{{item}}" mode="aspectFill" bindtap="previewImage" data-src="{{item}}" />
+      </swiper-item>
+    </swiper>
+    <view class="gallery-position num">{{imageIndex + 1}} / {{lot.images.length}}</view>
+  </view>
+
+  <view class="lot-main">
+    <view wx:if="{{lot.clock}}" class="time-panel between">
+      <view class="row timer-label"><view class="time-dot"></view>{{lot.status === 'upcoming' ? '距开拍' : lot.fixed ? '距下架' : '距截拍'}}</view>
+      <text class="num timer-value">{{lot.clock}}</text>
+    </view>
+    <view wx:else class="closed-panel between">
+      <text>{{lot.statusLabel}}</text><text class="small">{{lot.endsLabel}}</text>
+    </view>
+
+    <view class="paper lot-intro">
+      <view class="between">
+        <text class="label">{{lot.category}} · {{lot.condition}}</text>
+        <text class="label" wx:if="{{!lot.fixed}}">{{lot.bidCount}} 次出价</text>
+      </view>
+      <text class="detail-title">{{lot.title}}</text>
+      <view class="row detail-price">
+        <text class="label">{{lot.priceLabel}}</text>
+        <text class="price-value num"><text class="money-sign">¥</text>{{lot.price}}</text>
+      </view>
+      <view class="detail-values">
+        <view wx:if="{{!lot.fixed}}"><text class="label">起拍价</text><text class="heavy">¥{{lot.startPrice}}</text></view>
+        <view wx:if="{{!lot.fixed}}"><text class="label">加价幅度</text><text class="heavy">¥{{lot.increment}}</text></view>
+        <view><text class="label">运费</text><text class="heavy">{{lot.shippingFree ? '包邮' : '¥' + lot.shipping}}</text></view>
+      </view>
+    </view>
+
+    <view class="paper lot-section">
+      <view class="between seller-row">
+        <view class="row seller-info grow" bindtap="shop">
+          <image class="seller-icon" src="{{theme === 'folio' ? '/assets/ink/shop.png' : '/assets/icons/person-active.png'}}" />
+          <view class="grow">
+            <view class="heavy ellipsis">{{lot.seller}}</view>
+            <view class="label">进店看看  ›</view>
+          </view>
+        </view>
+        <button wx:if="{{lot.canCancel}}" class="text-action" bindtap="cancelLot">撤拍</button>
+      </view>
+      <view class="section-title detail-section-title">拍品描述</view>
+      <text class="lot-copy" user-select>{{lot.description}}</text>
+    </view>
+
+    <view wx:if="{{!lot.fixed}}" class="paper lot-section">
+      <view class="between">
+        <text class="section-title">出价记录</text>
+        <button wx:if="{{lot.history.length > 3}}" class="text-action" bindtap="toggleHistory">{{showAll ? '收起' : '查看全部'}}</button>
+      </view>
+      <view wx:if="{{!lot.history.length}}" class="bid-empty label">暂无出价</view>
+      <block wx:for="{{lot.history}}" wx:key="key">
+        <view wx:if="{{showAll || index < 3}}" class="bid-row between">
+          <view class="grow">
+            <view class="row bid-name">{{item.name}} <text wx:if="{{item.lead}}" class="status live">{{lot.status === 'sold' ? '成交' : '领先'}}</text></view>
+            <text class="label">{{item.time}}</text>
+          </view>
+          <text class="heavy num">¥{{item.amount}}</text>
+        </view>
+      </block>
+    </view>
+
+    <view wx:if="{{!lot.fixed}}" class="paper lot-section rules">
+      <button class="between full" bindtap="toggleRules">
+        <text class="heavy">竞拍规则</text><text class="text-action">{{showRules ? '收起' : '展开'}}</text>
+      </button>
+      <view wx:if="{{showRules}}" class="rule-copy label">
+        <view>开拍 {{lot.startsLabel}} · 截拍 {{lot.endsLabel}}</view>
+        <view>首次出价达到起拍价即可。此后每次至少按加价幅度增加，截拍时最高出价者成交。</view>
+        <view>截拍前不足 2 分钟时有新出价，截拍时间顺延到这次出价的 2 分钟后。无人出价则流拍。</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="sticky detail-bar row">
+    <button class="watch-action" bindtap="toggleWatch">
+      <image class="icon {{lot.watching ? 'loved' : ''}}" src="{{lot.watching ? '/assets/icons/heart-active.png' : '/assets/icons/heart.png'}}" />
+      <text>{{lot.watching ? '已关注' : '关注'}}</text>
+    </button>
+    <button wx:if="{{lot.canBuy}}" class="secondary" bindtap="offer">议价</button>
+    <button wx:if="{{lot.orderId}}" class="primary grow" bindtap="openOrder">查看成交订单</button>
+    <button wx:elif="{{lot.canBuy}}" class="primary grow" bindtap="buy">立即购买</button>
+    <button wx:else class="primary grow" disabled="{{!lot.canBid}}" bindtap="startBid">{{lot.actionText}}</button>
+  </view>
+
+  <view wx:if="{{bidSheet}}" class="shade" bindtap="closeBid" catchtouchmove="stopTap">
+    <view class="bid-sheet" catchtap="stopTap">
+      <view class="between">
+        <text class="section-title">为这件拍品出价</text>
+        <button class="close-sheet" bindtap="closeBid" aria-label="关闭出价弹窗">×</button>
+      </view>
+      <view class="label sheet-min">最低出价 ¥{{lot.minimum}} · 加价幅度 ¥{{lot.increment}}</view>
+      <view class="amount-control row">
+        <button bindtap="stepBid" data-step="-1" aria-label="减少出价">−</button>
+        <view class="grow row"><text>¥</text><input class="grow num" type="digit" value="{{bidAmount}}" bindinput="changeBid" maxlength="10" /></view>
+        <button bindtap="stepBid" data-step="1" aria-label="增加出价">+</button>
+      </view>
+      <button class="primary full" disabled="{{busy}}" bindtap="confirmBid">确认出价</button>
+      <text class="label sheet-note">本地演示出价</text>
+    </view>
+  </view>
+</view>
+<view wx:elif="{{ready}}" class="empty">
+  <text class="empty-title">这件拍品找不到了</text>
+  <button class="secondary" bindtap="openMarket">返回逛拍</button>
+</view>
+</view>

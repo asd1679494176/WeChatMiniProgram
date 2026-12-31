@@ -1,0 +1,49 @@
+<import src="../../templates/lot-card.wxml" />
+<view class="skin {{theme}}">
+<view class="page-pad has-dock market">
+  <image wx:if="{{theme === 'sky'}}" class="sky-back" src="/assets/cosmos.jpg" mode="scaleToFill"/>
+  <view class="market-head">
+    <view wx:if="{{theme === 'folio'}}" class="jade-head">
+      <image class="artwork" src="/assets/edition/jade.jpg" mode="aspectFill"/>
+      <view class="edition-copy"><view class="eyebrow">拍品目录</view><view class="chapter-title">{{category === '全部' ? '全部品类' : category}}</view></view>
+    </view>
+  <view class="search-box">
+    <image class="icon" src="/assets/icons/search.png" />
+    <input class="grow" placeholder="搜索拍品、分类或卖家" value="{{query}}" focus="{{focus}}" bindinput="queryChange" confirm-type="search" maxlength="80" />
+    <button wx:if="{{query}}" class="clear" bindtap="clearQuery" aria-label="清空搜索">×</button>
+  </view>
+
+  <view class="category-tabs">
+    <button wx:for="{{categories}}" wx:key="*this" class="chip {{category === item ? 'selected' : ''}}" bindtap="chooseCategory" data-category="{{item}}">{{item}}</button>
+  </view>
+
+  </view>
+  <view class="market-segments">
+    <button wx:for="{{states}}" wx:key="id" class="market-segment {{status === item.id ? 'active' : ''}}" bindtap="chooseStatus" data-status="{{item.id}}">{{item.label}}</button>
+  </view>
+
+  <view class="between filter-row">
+    <text class="label grow">{{lots.length + ' 件拍品'}}</text>
+    <picker mode="selector" range="{{sorts}}" value="{{sortIndex}}" bindchange="chooseSort">
+      <view class="row sort">{{sorts[sortIndex]}} <view class="chevron"></view></view>
+    </picker>
+    <button class="layout-control row" bindtap="toggleLayout" aria-label="{{compact ? '切换双列' : '切换列表'}}">
+      <view class="layout-mark {{compact ? 'grid-mark' : ''}}">
+        <view class="mark-line"></view><view class="mark-line"></view>
+      </view>
+      {{compact ? '双列' : '列表'}}
+    </button>
+  </view>
+
+  <view wx:if="{{lots.length}}" class="lot-grid {{compact ? 'catalog-list' : ''}}">
+    <template wx:for="{{lots}}" wx:key="id" is="lotCard" data="{{lot: item}}" />
+  </view>
+  <view wx:else class="paper empty">
+    <text class="empty-title">没有找到匹配的拍品</text>
+    <text class="label">可更换关键词或清除筛选</text>
+    <button class="secondary" bindtap="clearFilters">清除筛选</button>
+  </view>
+</view>
+
+<template is="skyDock" data="{{theme: theme, tabs: dockTabs, selected: 1}}"/>
+</view>

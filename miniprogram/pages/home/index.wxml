@@ -1,0 +1,101 @@
+<import src="../../templates/lot-card.wxml" />
+<view class="skin {{theme}}">
+<view class="page-pad has-dock home">
+  <image wx:if="{{theme === 'sky'}}" class="sky-back" style="top:calc({{headerTop + headerHeight}}px - 123rpx);" src="/assets/cosmos.jpg" mode="scaleToFill"/>
+  <view wx:if="{{theme === 'sky'}}" class="glint"></view>
+  <view class="masthead row" style="padding-top: {{headerTop}}px;">
+    <view class="brand row" style="height: {{headerHeight}}px;">
+      <text>拾物拍场</text><text wx:if="{{theme === 'sky'}}" class="spark">✦</text><text wx:elif="{{theme === 'wood'}}" class="chop">拾物</text>
+    </view>
+    <button class="theme-key row" bindtap="toggleTheme" aria-label="选择主题"><view class="swatch"></view>换主题</button>
+  </view>
+
+  <view wx:if="{{theme === 'wood'}}" class="journal">
+    <view class="date-line">{{dateLine}}</view>
+    <view wx:if="{{headline}}" class="cover" bindtap="openLot" data-id="{{headline.id}}" hover-class="press">
+      <image class="cover-img" src="{{headline.image}}" mode="aspectFill"/>
+      <view class="scrim"></view>
+      <view class="cover-copy">
+        <view class="edition row">{{headline.fixed ? '一口价精选' : '今日一拍'}}</view>
+        <view class="cover-title">{{headline.title}}</view>
+        <view class="cover-sub ellipsis">{{headline.seller}} · {{headline.fixed ? headline.condition : headline.bidCount + ' 次出价'}}</view>
+        <view class="cover-price num">¥{{headline.price}} <text>{{headline.priceLabel}}</text></view>
+        <view class="cover-clock num">{{headline.fixed ? '距下架' : '距截拍'}}　{{headline.clock}}　›</view>
+      </view>
+    </view>
+  </view>
+  <view wx:if="{{theme === 'folio'}}" class="collection" bindtap="openMarket" data-category="文玩" hover-class="press">
+    <image class="artwork" src="/assets/edition/tide.jpg" mode="aspectFill"/>
+    <view class="edition-copy">
+      <view class="eyebrow">山海精选　／　01</view>
+      <view class="collection-title">山海之间</view>
+      <view class="collection-link">探索文玩　→</view>
+    </view>
+  </view>
+  <view class="discovery">
+  <view class="home-tools row">
+    <button class="search-box grow" bindtap="openMarket" data-focus="{{true}}" hover-class="press">
+      <image class="icon" src="/assets/icons/search.png" />
+      <text>搜拍品、店铺</text>
+    </button>
+  </view>
+  <view class="portals row">
+    <button class="nav-link" bindtap="discover" data-page="shops">优店精选  ›</button>
+    <button class="nav-link rank-link" bindtap="discover" data-page="rank">拍场榜单  ›</button>
+  </view>
+
+  </view>
+  <view class="category-strip">
+    <button wx:for="{{categories}}" wx:key="name" class="category" bindtap="openMarket" data-category="{{item.name}}" hover-class="press">
+      <image wx:if="{{theme !== 'folio'}}" class="category-art" mode="aspectFit" src="/assets/categories/{{item.icon}}.png" />
+      <text>{{item.name}}</text>
+    </button>
+    <button class="category" bindtap="openMarket" hover-class="press">
+      <image wx:if="{{theme !== 'folio'}}" class="category-art" mode="aspectFit" src="/assets/categories/all.png" />
+      <text>全部</text>
+    </button>
+  </view>
+
+  <view wx:if="{{theme === 'sky' && headline}}" class="feature" data-id="{{headline.id}}" bindtap="openLot" hover-class="press">
+    <image class="feature-photo" mode="aspectFit" src="{{headline.image}}"/>
+    <view class="feature-caption grow">
+      <view class="feature-kicker">✦  {{headline.fixed ? '一口价精选' : '星选拍品'}}</view>
+      <view class="feature-title">{{headline.title}}</view>
+      <view class="label ellipsis">{{headline.seller}} · {{headline.fixed ? headline.condition : headline.bidCount + ' 次出价'}}</view>
+      <view class="feature-amount row">
+        <text class="num">¥{{headline.price}}</text>
+        <text class="label">{{headline.priceLabel}}</text>
+      </view>
+      <view class="deadline between">
+        <text>{{headline.fixed ? '距下架' : '距截拍'}} {{headline.clock}}</text>
+        <image class="icon feature-arrow" src="/assets/icons/arrow.png"/>
+      </view>
+    </view>
+  </view>
+
+  <view class="feed-tabs between">
+    <button wx:for="{{feeds}}" wx:key="*this" data-index="{{index}}" bindtap="changeFeed" class="feed-tab {{feed === index ? 'chosen' : ''}}">{{item}}</button>
+  </view>
+
+  <view wx:if="{{lots.length || (theme === 'folio' && feed === 0 && headline)}}" class="lot-grid">
+    <template wx:if="{{theme === 'folio' && feed === 0 && headline}}" is="lotCard" data="{{lot: headline}}" />
+    <template wx:for="{{lots}}" wx:key="id" is="lotCard" data="{{lot: item}}" />
+  </view>
+  <view wx:else class="empty paper">
+    <text class="empty-title">{{headline && feed === 0 ? '暂无其他在拍拍品' : '该栏目暂无在售商品'}}</text>
+    <button class="secondary" bindtap="openMarket" data-status="upcoming">查看预展</button>
+  </view>
+
+  <block wx:if="{{upcoming.length}}">
+    <view class="section-heading next-heading between">
+      <text class="section-title">即将开拍</text>
+      <button class="section-action row" data-status="upcoming" bindtap="openMarket">查看预展 <image class="icon small-icon" src="/assets/icons/arrow.png" /></button>
+    </view>
+    <view class="lot-grid">
+      <template wx:for="{{upcoming}}" wx:key="id" is="lotCard" data="{{lot: item}}" />
+    </view>
+  </block>
+</view>
+
+<template is="skyDock" data="{{theme: theme, tabs: dockTabs, selected: 0}}"/>
+</view>

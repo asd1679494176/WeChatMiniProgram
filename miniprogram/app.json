@@ -1,0 +1,60 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/market/index",
+    "pages/publish/index",
+    "pages/account/index",
+    "pages/lot/index",
+    "pages/order/index",
+    "pages/shops/index",
+    "pages/shop/index",
+    "pages/rank/index",
+    "pages/services/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "拾物拍场",
+    "navigationBarBackgroundColor": "#10203A",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F6F1E7",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#525965",
+    "selectedColor": "#A22A1C",
+    "backgroundColor": "#FFFDF7",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "首页",
+        "iconPath": "assets/icons/sky-home0.png",
+        "selectedIconPath": "assets/icons/sky-home1.png"
+      },
+      {
+        "pagePath": "pages/market/index",
+        "text": "逛拍",
+        "iconPath": "assets/icons/sky-search0.png",
+        "selectedIconPath": "assets/icons/sky-search1.png"
+      },
+      {
+        "pagePath": "pages/publish/index",
+        "text": "发拍",
+        "iconPath": "assets/icons/sky-add0.png",
+        "selectedIconPath": "assets/icons/sky-add1.png"
+      },
+      {
+        "pagePath": "pages/shops/index",
+        "text": "优店",
+        "iconPath": "assets/icons/sky-store0.png",
+        "selectedIconPath": "assets/icons/sky-store1.png"
+      },
+      {
+        "pagePath": "pages/account/index",
+        "text": "我的",
+        "iconPath": "assets/icons/sky-person0.png",
+        "selectedIconPath": "assets/icons/sky-person1.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json"
+}

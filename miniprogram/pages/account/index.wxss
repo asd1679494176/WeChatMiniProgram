@@ -1,0 +1,57 @@
+.account { padding-top: 14rpx; }
+.profile { min-height:142rpx; padding:20rpx 0; border-top:3rpx solid var(--ink); }
+.profile-main { gap:22rpx; }
+.avatar { width:96rpx; height:96rpx; background:var(--accent-deep); border-radius:50%; color:#fffaf2; text-align:center; font:bold 47rpx/96rpx var(--display); }
+.profile-name { font:bold 42rpx/1.3 var(--display); }
+.profile-label { margin-top:6rpx; font-size:23rpx; color:var(--muted); }
+.switch-profile { border:1rpx solid #7981b4; border-radius:6rpx; padding:14rpx 20rpx; font-size:24rpx; font-weight:400; }
+.account-tabs { display:flex; border-bottom:1rpx solid var(--line); margin-bottom:18rpx; }
+.account-tab { flex:1; padding:14rpx 0 22rpx; display:flex; flex-direction:column; align-items:center; gap:6rpx; font-size:25rpx; color:var(--muted); font-weight:400; }
+.account-tab .num { font: bold 42rpx/1.2 Georgia,serif; color:var(--ink); }
+.account-tab.active { color:var(--gold); box-shadow:inset 0 -4rpx var(--gold); }
+.account-tab.active .num { color:var(--gold); }
+.account-empty { padding:8rpx 0 22rpx; }
+.account-empty .empty-title { margin:0; font-size:25rpx; color:var(--muted); font-weight:400; }
+.account-empty .secondary { background:transparent; padding:12rpx 0; margin:0; font-size:25rpx; }
+.account-empty .secondary::before { content:'↗'; margin-right:8rpx; }
+.services { padding:26rpx 0 10rpx; border-top:2rpx solid var(--ink); margin-top:18rpx; }
+.account-item { padding: 13rpx; margin-bottom: 12rpx; gap: 12rpx; }
+.account-photo { width: 109rpx; height: 98rpx; border-radius: 12rpx; background: #242e55; flex: none; }
+.account-meta { gap: 12rpx; margin-top: 10rpx; color: var(--muted); font-size: 21rpx; flex-wrap: wrap; }
+.account-item .status { align-self: center; flex: none; white-space: nowrap; }
+.demo-tools { margin-top: 19rpx; padding: 8rpx 0; border-top:1rpx solid var(--line); }
+.demo-tools .full { min-height: 68rpx; text-align: left; }
+.tools-body { border-top: 1rpx solid var(--line); padding-top: 16rpx; }
+.tool-actions { gap: 10rpx; margin-top: 14rpx; }
+.tool-actions .secondary { min-height: 65rpx; font-size: 23rpx; white-space: nowrap; }
+.reset { color: var(--gold); font-size: 23rpx; min-height: 63rpx; margin-top: 8rpx; }
+
+.service-grid { display:flex; flex-wrap:wrap; margin:16rpx 0; }
+.service-entry { width:33.33%; display:flex; flex-direction:column; align-items:center; gap:12rpx; color:#e6ebff; font-size:25rpx; font-weight:500; padding:22rpx 0; }
+.service-icon { width:68rpx; height:68rpx; }
+.service-press { background:var(--accent-wash); }
+.account .segments .order-filter {font-size:22rpx;}
+
+.account .sky-back {opacity:.6;}
+.profile {border:0;min-height:200rpx;}
+.avatar { background:linear-gradient(145deg,#9aeaff,#624cc6 75%);box-shadow:0 0 32rpx #9380ff85;border:2rpx solid #d9dbff; }
+.switch-profile {background:#1b2249cb;border-radius:44rpx;}
+.services {border-color:var(--line);}
+.service-grid {background:var(--paper);border-radius:30rpx;padding:14rpx 0;}
+.service-icon {background:#e6ebff;padding:8rpx;border-radius:23rpx;}
+
+.folio .account {padding-top:0;}
+.folio .profile {position:relative;margin:0 -32rpx 14rpx;padding:32rpx;min-height:264rpx;color:white;}
+.profile-bg {position:absolute;top:0;left:0;width:100%;height:100%;}
+.folio .profile-main,.folio .switch-profile {position:relative;}
+.folio .profile-name {font-weight:550;letter-spacing:1rpx;}
+.folio .avatar {background:#f4eee1;color:#173438;box-shadow:none;border:3rpx solid white;}
+.folio .profile-label {color:#e3e8e7;}
+.folio .switch-profile {color:white;background:#00111961;border:1rpx solid #ffffffaa;border-radius:34rpx;}
+.folio .account-tab .num {font:550 40rpx var(--display);}
+.folio .account-tab.active {box-shadow:none;border-bottom:3rpx solid var(--gold);}
+.folio .services {border-top:1rpx solid var(--line);}
+.folio .service-grid {border-radius:16rpx;}
+.folio .service-entry {font:26rpx var(--display);padding:24rpx 0;}
+.folio .service-icon {background:none;padding:0;width:58rpx;height:58rpx;filter:grayscale(.7);}
+

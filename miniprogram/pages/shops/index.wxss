@@ -1,0 +1,19 @@
+.samples { gap:10rpx; padding:10rpx 0 0; }
+.sample { flex:1; min-width:0; position:relative; }
+.sample-photo { width:100%; height:188rpx; border-radius:0; }
+.sample-price { position:absolute; bottom:8rpx; left:8rpx; background:#10211bcc; color:white; padding:4rpx 10rpx; border-radius:9rpx; font-size:22rpx; max-width:95%; }
+.shop-footer { padding:8rpx 0 12rpx; gap:14rpx; }
+
+.single-sample { display:flex; gap:22rpx; align-items:center; }
+.single-sample .sample-photo { width:188rpx; flex:none; }
+.single-sample .label { margin:8rpx 0; }
+
+.samples {padding:18rpx 18rpx 0;}
+.sample-photo {border-radius:15rpx;}
+.shop-footer {padding:12rpx 20rpx 16rpx;}
+
+.folio .shop-card {border:0;border-radius:14rpx;}
+.folio .samples {padding-top:0;}
+.folio .sample-photo {border-radius:6rpx;}
+.folio .sample-price {background:#101b1dd9;border-radius:5rpx;}
+

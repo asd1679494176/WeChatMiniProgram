@@ -1,0 +1,34 @@
+<template name="lotCard">
+  <view class="lot-card" bindtap="openLot" data-id="{{lot.id}}" hover-class="press">
+    <view class="lot-photo-wrap">
+      <image class="lot-photo" src="{{lot.image}}" mode="aspectFill" lazy-load />
+      <text wx:if="{{lot.fixed || lot.status !== 'live'}}" class="status photo-status {{lot.status}}">{{lot.statusLabel}}</text>
+      <button class="heart-button" catchtap="toggleWatch" data-id="{{lot.id}}" aria-label="{{lot.watching ? '取消关注' : '关注拍品'}}">
+        <image class="icon small-icon {{lot.watching ? 'loved' : ''}}" src="{{lot.watching ? '/assets/icons/heart-active.png' : '/assets/icons/heart.png'}}" />
+      </button>
+    </view>
+    <view class="lot-body">
+      <view class="provenance ellipsis">{{lot.category}}　·　{{lot.seller}}</view>
+      <view class="lot-title ellipsis">{{lot.title}}</view>
+      <view class="between">
+        <text class="lot-price num ellipsis"><text class="currency">¥</text>{{lot.price}}</text>
+        <text class="muted small">{{lot.priceLabel}}</text>
+      </view>
+      <view class="lot-meta between">
+        <text wx:if="{{lot.fixed}}">{{lot.status === 'live' ? '直接购买' : lot.statusLabel}}</text><text wx:else>{{lot.bidCount}} 次出价</text>
+        <text wx:if="{{lot.clock}}" class="num">{{lot.status === 'upcoming' ? '开拍 ' : ''}}{{lot.clock}}</text>
+        <text wx:else>{{lot.category}}</text>
+      </view>
+    </view>
+  </view>
+</template>
+
+<template name="skyDock">
+<view class="dock">
+  <view wx:for="{{tabs}}" wx:key="pagePath" class="entry {{index === selected ? 'current' : ''}} {{index === 2 ? 'plus' : ''}}" bindtap="switchDock" data-index="{{index}}" aria-role="button" aria-label="{{item.text}}">
+    <image wx:if="{{theme === 'folio'}}" class="brush" src="/assets/ink/{{item.ink}}{{index === selected ? '-on' : ''}}.png"/>
+    <image wx:else class="glyph" src="/{{index === selected ? item.selectedIconPath : item.iconPath}}"/>
+    <text>{{item.text}}</text>
+  </view>
+</view>
+</template>

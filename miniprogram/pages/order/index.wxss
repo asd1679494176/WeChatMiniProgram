@@ -1,0 +1,19 @@
+.order { padding-top: 14rpx; }
+.order-state { background: var(--accent-deep); color: #fffaed; border-radius: 24rpx; padding: 24rpx; }
+.state-title { font-size: 47rpx; font-weight: 700; }
+.simulation { background: #c9dcff; color: var(--accent-deep); border-radius: 8rpx; padding: 6rpx 12rpx; font-size: 21rpx; }
+.hint { color: #e4e7ff; font-size: 24rpx; margin-top: 10rpx; }
+.order-lot, .order-summary, .order-form { margin-top: 17rpx; padding: 20rpx; }
+.order-lot { gap: 17rpx; }
+.order-lot image:first-child { width: 111rpx; height: 103rpx; border-radius: 12rpx; background: #242e55; }
+.date-label { margin-top: 7rpx; }
+.order-summary .between { min-height: 57rpx; }
+.order-total { margin-top: 9rpx; border-top: 1rpx solid var(--line); padding-top: 12rpx; }
+.order-total .num { color: var(--gold); font-size: 36rpx; font-weight: 700; }
+.order-form input { min-height: 70rpx; border-bottom: 1rpx solid var(--line); margin-bottom: 10rpx; }
+.order-form .section-title { font-size: 30rpx; }
+.fill-sample { background: var(--accent-wash); color: var(--accent); border-radius: 10rpx; padding: 8rpx 13rpx; font-size: 22rpx; }
+.address-info { margin: 9rpx 0 6rpx; }
+.order-action { margin-top: 20rpx; }
+.folio .order-state {border-radius:12rpx;background:var(--accent-deep);}
+.folio .hint {color:#eee9e0;}

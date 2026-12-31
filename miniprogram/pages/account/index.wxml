@@ -1,0 +1,81 @@
+<import src="../../templates/lot-card.wxml"/>
+<view class="skin {{theme}}">
+<view class="page-pad has-dock account">
+  <image wx:if="{{theme === 'sky'}}" class="sky-back" src="/assets/cosmos.jpg" mode="scaleToFill"/>
+  <view class="profile between">
+    <image wx:if="{{theme === 'folio'}}" class="profile-bg" src="/assets/edition/silk.jpg" mode="aspectFill"/>
+    <view class="row profile-main">
+      <view class="avatar">{{profile.initial}}</view>
+      <view>
+        <view class="profile-name">{{profile.name}}</view>
+        <view class="profile-label">本地演示身份</view>
+      </view>
+    </view>
+    <button class="switch-profile" bindtap="switchProfile">切换身份</button>
+  </view>
+
+  <view class="account-tabs">
+    <button wx:for="{{tabs}}" wx:key="id" class="account-tab {{tab.id === item.id ? 'active' : ''}}" bindtap="chooseTab" data-tab="{{item.id}}">
+      <text class="num">{{item.count}}</text><text>{{item.label}}</text>
+    </button>
+  </view>
+  <block wx:if="{{tab.id === 'orders'}}">
+    <view class="segments">
+      <button wx:for="{{roles}}" wx:key="*this" data-key="role" data-index="{{index}}" class="order-filter {{role === index ? 'chosen' : ''}}" bindtap="filterOrders">{{item}}</button>
+    </view>
+    <view class="segments">
+      <button wx:for="{{kinds}}" wx:key="*this" data-key="kind" data-index="{{index}}" class="order-filter {{kind === index ? 'chosen' : ''}}" bindtap="filterOrders">{{item}}</button>
+    </view>
+    <view class="segments">
+      <button wx:for="{{filters}}" wx:key="*this" data-key="filter" data-index="{{index}}" class="order-filter {{filter === index ? 'chosen' : ''}}" bindtap="filterOrders">{{item}}</button>
+    </view>
+  </block>
+  <view wx:if="{{rows.length}}">
+    <view wx:for="{{rows}}" wx:key="id" class="paper account-item row" data-id="{{item.id}}" bindtap="openRow" hover-class="press">
+      <image class="account-photo" src="{{item.image}}" mode="aspectFill" />
+      <view class="grow account-info">
+        <view class="heavy ellipsis">{{item.title}}</view>
+        <view wx:if="{{tab.id === 'orders'}}" class="row account-meta">
+          <text>{{item.role === 'buyer' ? '我买到的' : '我售出的'}}</text><text>合计 ¥{{item.totalLabel}}</text>
+        </view>
+        <view wx:elif="{{tab.id === 'bidding'}}" class="row account-meta">
+          <text>我的出价 ¥{{item.personalPrice}}</text><text>{{item.personalStatus}}</text>
+        </view>
+        <view wx:else class="row account-meta">
+          <text>{{item.priceLabel}} ¥{{item.price}}</text><text wx:if="{{!item.fixed}}">{{item.bidCount}} 次出价</text>
+        </view>
+      </view>
+      <text class="status {{item.status}}">{{item.statusLabel}}</text>
+    </view>
+  </view>
+  <view wx:else class="empty account-empty between">
+    <text class="empty-title">{{tab.empty}}</text>
+    <button class="secondary" bindtap="emptyAction">{{tab.button}}</button>
+  </view>
+
+  <view class="services">
+    <view class="between"><text class="section-title">我的服务</text><button class="theme-key row" bindtap="toggleTheme" aria-label="选择主题"><view class="swatch"></view>换主题</button></view>
+    <view class="service-grid">
+      <button class="service-entry" wx:for="{{services}}" wx:key="mode" bindtap="service" hover-class="service-press" data-mode="{{item.mode}}">
+        <image class="service-icon" src="/assets/{{theme === 'folio' ? 'ink/' : 'icons/svc-'}}{{item.mode}}.png"/>
+        <text>{{item.title}}</text>
+      </button>
+    </view>
+  </view>
+  <view class="demo-tools">
+    <button class="between full" bindtap="toggleTools">
+      <text class="heavy">演示工具</text><text class="label">{{toolsOpen ? '收起' : '展开'}}</text>
+    </button>
+    <view wx:if="{{toolsOpen}}" class="tools-body">
+      <text class="label">当前演示时间 {{demoTime}}。推进时间可测试截拍和成交。</text>
+      <view class="row tool-actions">
+        <button class="secondary grow" bindtap="advance" data-minutes="{{2}}">推进 2 分钟</button>
+        <button class="secondary grow" bindtap="advance" data-minutes="{{60}}">推进 1 小时</button>
+      </view>
+      <button class="reset" bindtap="reset">重置本地演示</button>
+    </view>
+  </view>
+</view>
+
+<template is="skyDock" data="{{theme: theme, tabs: dockTabs, selected: 4}}"/>
+</view>

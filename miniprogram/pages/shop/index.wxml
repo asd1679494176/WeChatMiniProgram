@@ -1,0 +1,35 @@
+<import src="../../templates/lot-card.wxml"/>
+<view class="skin {{theme}}">
+<view class="page-pad" wx:if="{{shop}}">
+  <image wx:if="{{theme === 'sky'}}" class="sky-back" src="/assets/cosmos.jpg" mode="scaleToFill"/>
+  <view class="shop-card shop-detail paper">
+    <view class="shop-banner">
+      <image class="shop-cover" mode="aspectFill" src="{{shop.cover}}"/>
+      <view class="shop-shade"></view>
+      <view class="row shop-identity" bindtap="showReviews" data-id="{{shop.id}}">
+        <view class="seal">{{shop.initial}}</view>
+        <view class="grow">
+          <view class="shop-name ellipsis">{{shop.name}}</view>
+          <view class="shop-stats">{{shop.fans}} 人关注 · {{shop.score ? shop.score + ' 分' : '暂无评分'}}</view>
+        </view>
+        <button wx:if="{{!shop.own}}" class="mini {{shop.followed ? 'following' : ''}}" catchtap="follow" data-id="{{shop.id}}">{{shop.followed ? '已关注' : '＋关注'}}</button>
+        <button wx:else class="mini" catchtap="manage">编辑店铺</button>
+      </view>
+    </view>
+    <view wx:if="{{shop.bio}}" class="shop-bio">{{shop.bio}}</view>
+  </view>
+  <view class="segments">
+  <button wx:for="{{filters}}" wx:key="*this" bindtap="select" data-index="{{index}}" data-key="filter" class="{{filter === index ? 'chosen' : ''}}">{{item}}</button>
+</view>
+  <block wx:if="{{filter === 3}}">
+    <view class="panel paper" wx:for="{{shop.reviews}}" wx:key="at">
+      <view class="label">{{item.stars}} 星 · {{item.title}}</view>{{item.comment}}
+    </view>
+    <view class="empty muted" wx:if="{{!shop.reviews.length}}">还没有买家评价</view>
+  </block>
+  <view wx:elif="{{rows.length}}" class="lot-grid">
+    <template wx:for="{{rows}}" wx:key="id" is="lotCard" data="{{lot:item}}"/>
+  </view>
+  <view wx:else class="empty muted">此栏暂无拍品</view>
+</view>
+</view>

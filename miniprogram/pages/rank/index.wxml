@@ -1,0 +1,25 @@
+<view class="skin {{theme}}">
+<view class="page-pad">
+  <image wx:if="{{theme === 'sky'}}" class="sky-back" src="/assets/cosmos.jpg" mode="scaleToFill"/>
+  <view wx:if="{{theme === 'folio'}}" class="edition-head">
+    <image class="artwork" src="/assets/edition/bronze.jpg" mode="aspectFill"/>
+    <view class="edition-copy"><view class="eyebrow">RANKING</view><view class="chapter-title">拍场榜单</view></view>
+  </view>
+  <view class="segments">
+  <button wx:for="{{types}}" wx:key="*this" bindtap="select" data-index="{{index}}" data-key="type" class="{{type === index ? 'chosen' : ''}}">{{item}}</button>
+</view>
+  <view class="segments">
+  <button wx:for="{{periods}}" wx:key="*this" bindtap="select" data-index="{{index}}" data-key="period" class="{{period === index ? 'chosen' : ''}}">{{item}}</button>
+</view>
+  <view class="panel paper">
+    <text class="label">{{type === 2 ? '按期间内的竞拍出价次数排名' : '按期间内的成交额排名，含待付款，扣除退款，不含运费'}}</text>
+    <view class="list-line row" wx:for="{{rows}}" wx:key="id" data-id="{{item.id}}" bindtap="inspect">
+      <text class="place {{index < 3 ? 'top' : ''}}">{{index+1}}</text>
+      <image class="thumb" wx:if="{{item.image}}" src="{{item.image}}" mode="aspectFill"/>
+      <text class="grow ellipsis">{{item.name}}</text>
+      <text class="heavy">{{item.value}} {{type === 1 ? '' : '›'}}</text>
+    </view>
+    <view wx:if="{{!rows.length}}" class="empty">此期间暂无记录</view>
+  </view>
+</view>
+</view>

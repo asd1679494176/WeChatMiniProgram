@@ -1,0 +1,26 @@
+.publish { padding-top: 14rpx; }
+.publish-heading { margin: 0 0 19rpx; }
+.publish-heading .label { margin-top: 5rpx; }
+.small-action { color: var(--accent); background: var(--accent-wash); padding: 12rpx 16rpx; border-radius: 11rpx; font-size: 23rpx; }
+.form-block { padding: 22rpx 24rpx 7rpx; margin-bottom: 18rpx; }
+.block-heading { margin-bottom: 15rpx; }
+.photos { display: flex; flex-wrap: wrap; gap: 13rpx; }
+.photo-tile, .photo-add { width: calc((100% - 26rpx) / 3); height: 150rpx; border-radius: 14rpx; position: relative; overflow: hidden; }
+.photo-tile image { width: 100%; height: 100%; }
+.cover-label { position: absolute; bottom: 0; left: 0; padding: 4rpx 9rpx; background: #343672; color: white; font-size: 19rpx; }
+.delete-photo { position: absolute; width: 50rpx; height: 50rpx; top: 3rpx; right: 3rpx; border-radius: 50%; background: rgba(23,37,28,.77); color: white; font-size: 29rpx; }
+.photo-add { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8rpx; border: 2rpx dashed #6d7db2; color: var(--accent); font-size: 23rpx; }
+.photo-help { display: block; margin: 13rpx 0 15rpx; line-height: 1.4; }
+.edit-field, .pick-row { border-top: 1rpx solid var(--line); }
+.edit-field { padding: 19rpx 0 12rpx; }
+.edit-field input, .edit-field textarea { width: 100%; margin-top: 9rpx; padding: 10rpx 0; }
+.edit-field textarea { height: 143rpx; }
+.pick-row { min-height: 77rpx; gap: 12rpx; }
+.pick-row .row { color: var(--accent); gap: 10rpx; }
+.money-field input { text-align: right; min-height: 74rpx; width: 240rpx; color: var(--ink); }
+
+.folio .form-block {border:none;padding:27rpx 24rpx;border-radius:14rpx;}
+.folio .photos {position:relative;overflow:hidden;border-radius:12rpx;}
+.folio .photos .artwork + .photo-add {position:relative;width:100%;height:236rpx;border:0;border-radius:0;background:linear-gradient(90deg,#0006,transparent);color:white;align-items:flex-start;padding-left:40rpx;}
+.folio .photos .artwork + .photo-add .icon {filter:brightness(0) invert(1);}
+

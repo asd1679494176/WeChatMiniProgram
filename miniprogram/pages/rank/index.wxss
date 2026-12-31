@@ -1,0 +1,2 @@
+.place {width:58rpx; text-align:center; color:#a6afd8; font-weight:700; }
+.top {background:#433558; color:#ffdb92; border-radius:15rpx; line-height:58rpx;}
