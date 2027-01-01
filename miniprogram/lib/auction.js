@@ -231,3 +231,7 @@ module.exports = {
   seed, money, cents, getLot, fields, stateAt, latestBid, minimumBid, settle, bid, publish, watch, cancel,
   switchProfile, getOrder, updateOrder
 }
+
+try {
+} catch (error) {}
+ 
